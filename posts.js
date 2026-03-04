@@ -1,6 +1,5 @@
-// import axios from "axios";
-
 document.addEventListener("DOMContentLoaded", () => {
+  const sleep = (ms) => new Promise(resolve => setTimeout(resolve, ms));
   const postsContainer = document.getElementById("postsContainer");
   const loading = document.getElementById("loading");
   const API_URL = "https://jsonplaceholder.typicode.com/posts";
@@ -9,12 +8,10 @@ document.addEventListener("DOMContentLoaded", () => {
     showLoading(true);
     try {
       const res = await fetch(API_URL);
-
       if (!res.ok) throw new Error("Failed to fetch posts");
-
       let data = await res.json();
-      // Limit to 30 posts
       data = data.slice(0, 30);
+      await sleep(5000);
       renderPosts(data);
     } catch (err) {
       postsContainer.innerHTML = `<p class="text-red-500">Error: ${err.message}</p>`;
@@ -33,7 +30,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   function renderPosts(posts) {
-    postsContainer.innerHTML = ""; // clear container
+    postsContainer.innerHTML = ""; 
     posts.forEach((post) => {
       const postEl = document.createElement("div");
       postEl.className = "bg-white p-4 rounded shadow";
